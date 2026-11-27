@@ -1,0 +1,6 @@
+Si tenes problemas de conectar el Teensy con el software de arduino, proba lo siguiente: 
+
+- Verifica que el cable que estes utilizando sea para enviar datos y no solo de energía. 
+- Chequea en la barra de herramientas > Tools > Board > (Que sea algúno que diga Teensy)
+- Chequea en la barra de herramientas > Tools > Port > (Que sea el que corresponde al Teensy)
+       - Para saber que tipo de puerto es ir a Administrador de dispositivos (Windows + X > Administrador de dispositivos)
