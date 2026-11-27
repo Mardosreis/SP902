@@ -57,8 +57,7 @@ void loop() {
 
     if (Serial && (ahora - ultimoDebug >= DEBUG_PERIODO_MS)) {
 
-        // Copia atómica del contador (se puede modificar en cualquier momento
-        // desde la interrupción, así que lo leemos con las interrupciones pausadas)
+        // Copia atómica del contador
         noInterrupts();
         long copiaContador = contador;
         interrupts();
@@ -69,4 +68,12 @@ void loop() {
         float vueltas = (float)copiaContador / CUENTAS_POR_VUELTA;
 
         // delta ocurrió en DEBUG_PERIODO_MS milisegundos
-        float revsPorSeg = (float)delta / CUENT
+        float revsPorSeg = (float)delta / CUENTAS_POR_VUELTA / (DEBUG_PERIODO_MS / 1000.0);
+        float rpm = revsPorSeg * 60.0;
+
+        Serial.printf("Cuentas: %8ld | Vueltas: %8.2f | RPM: %7.1f\n",
+                      copiaContador, vueltas, rpm);
+
+        ultimoDebug = ahora;
+    }
+}
